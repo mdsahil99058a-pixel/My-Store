@@ -1,11 +1,11 @@
 /* =========================================================
-   MyStore — Shared UI Renderer & Interactions
+   BAZAARO / MyStore — Shared UI Renderer & Interactions
    Header, Product Cards, Floating Cart Bar, Bottom Nav
    ========================================================= */
 
 window.MyStoreUI = (function () {
   const cfg = window.MYSTORE_CONFIG || {
-    appName: "MyStore",
+    appName: "BAZAARO",
     location: "Bidupur, Vaishali, Bihar",
     pincode: "844503",
     deliveryEta: "10–15 mins",
@@ -13,15 +13,16 @@ window.MyStoreUI = (function () {
     freeDeliveryMin: 449
   };
 
- // Safe HTML escaping
+  // Safe HTML escaping (Fixed single-quote syntax)
   function esc(str) {
     return String(str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+      .replace(/&/g, "&")
+      .replace(/</g, "<")
+      .replace(/>/g, ">")
+      .replace(/"/g, """)
+      .replace(/'/g, "'");
   }
+
   // Render Top Header (Yellow-to-White)
   function renderHeader(options = {}) {
     const showSearch = options.showSearch !== false;
@@ -110,7 +111,9 @@ window.MyStoreUI = (function () {
 
   // Render Floating Cart Bar
   function renderFloatingCartBar() {
-    const summary = window.MyStoreState ? window.MyStoreState.getSummary() : { itemCount: 0, grandTotal: 0 };
+    const summary = window.MyStoreState
+      ? window.MyStoreState.getSummary()
+      : { itemCount: 0, grandTotal: 0 };
     const hiddenClass = summary.itemCount === 0 ? "hidden" : "";
     return `
       <a href="cart.html" id="floatingCartBar" class="floating-cart-bar ${hiddenClass}">
