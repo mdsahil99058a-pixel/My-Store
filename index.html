@@ -4,102 +4,404 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#ffd93d" />
-  <title>MyStore — 10–15 Min Grocery Delivery in Bidupur</title>
+  <title>BAZAARO — Online Grocery Store Bidupur</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="assets/css/theme.css" />
+  <style>
+    /* =========================================================
+       1. OPEN / SPLASH SCREEN (Video Style + 100% Same Logo)
+       ========================================================= */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #splashScreen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-logo-wrap {
+      width: 240px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatLogo 2s ease-in-out infinite;
+    }
+    .splash-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .splash-status {
+      margin-top: 28px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4b5563;
+      text-align: center;
+      min-height: 22px;
+    }
+    .splash-spinner {
+      margin-top: 14px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid #e5e7eb;
+      border-top-color: #0c831f;
+      border-right-color: #0c831f;
+      animation: spinGreen 0.8s linear infinite;
+    }
+    @keyframes spinGreen {
+      to { transform: rotate(360deg); }
+    }
+
+    /* =========================================================
+       2. VIDEO-STYLE HOME HEADER & SPECIAL OFFER
+       ========================================================= */
+    .kx-header {
+      background: linear-gradient(180deg, #ffe066 0%, #fff0a6 68%, #ffffff 100%);
+      padding: 10px 12px 10px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .kx-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .kx-hours {
+      font-size: 11px;
+      font-weight: 700;
+      color: #1f2937;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .kx-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .kx-mini-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid #dc2626;
+      background: #fff;
+    }
+    .kx-brand-name {
+      font-size: 19px;
+      font-weight: 900;
+      color: #111827;
+      letter-spacing: -0.3px;
+    }
+    .kx-address {
+      font-size: 11.5px;
+      color: #374151;
+      font-weight: 500;
+    }
+    .kx-search {
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 0 12px;
+      height: 44px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      margin: 8px 0 10px;
+      gap: 8px;
+    }
+    .kx-search input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 14px;
+      background: transparent;
+    }
+    .kx-cat-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .kx-cat-strip::-webkit-scrollbar { display: none; }
+    .kx-cat-tab {
+      min-width: 58px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    .kx-cat-tab .box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .kx-cat-tab.active .box {
+      border: 2px solid #0c831f;
+    }
+
+    /* Special Offer 3-Card Section */
+    .special-offer-wrap {
+      background: linear-gradient(180deg, #fff3b0 0%, #fff8d6 100%);
+      padding: 12px 12px 14px;
+      margin: 8px 0 6px;
+    }
+    .special-offer-title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #d9480f;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .offer-cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .offer-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 8px 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .offer-pill {
+      background: #ff7a00;
+      color: #ffffff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .offer-emoji {
+      font-size: 32px;
+      padding: 4px 0;
+    }
+    .offer-name {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1f2937;
+      line-height: 1.25;
+      height: 26px;
+      overflow: hidden;
+    }
+
+    /* See all products pill button */
+    .see-all-pill-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 10px auto 4px;
+      width: 100%;
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+    .tagline-footer {
+      text-align: left;
+      padding: 20px 14px 10px;
+      color: #cbd5e1;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+  </style>
 </head>
 <body>
+  <!-- 1. OPEN / SPLASH SCREEN (100% Same BAZAARO Logo) -->
+  <div id="splashScreen">
+    <div class="splash-logo-wrap">
+      <img src="assets/images/logo.png" alt="BAZAARO Online Grocery Store Bidupur" />
+    </div>
+    <div class="splash-status" id="splashStatus">Getting offers and catalogue</div>
+    <div class="splash-spinner"></div>
+  </div>
+
+  <!-- 2. MAIN HOME PAGE -->
   <div class="app-shell">
-    <!-- Top Yellow-to-White Header + Search + Offer Strip -->
-    <div id="headerMount"></div>
-
-    <!-- Category Horizontal Slider -->
-    <section class="section">
-      <div class="section-header">
-        <h2 class="section-title">Shop by Category</h2>
-        <a href="categories.html" class="see-all-link">See All →</a>
-      </div>
-      <div class="category-slider" id="categorySlider"></div>
-    </section>
-
-    <!-- Special Offer Banner -->
-    <section class="section">
-      <a href="categories.html?cat=aata-rice-dal" class="promo-banner">
-        <div class="promo-text">
-          <h3>Special Offer 🎉</h3>
-          <p>Free Delivery on orders above ₹449<br />Fresh Kirana in 10–15 mins!</p>
+    <!-- Yellow-to-White Top Header -->
+    <header class="kx-header">
+      <div class="kx-top-row">
+        <div>
+          <div class="kx-hours">🔴 Working Hour – 6 AM – 9 PM Daily ▾</div>
+          <div class="kx-brand-row">
+            <img src="assets/images/logo.png" alt="Bazaaro" class="kx-mini-logo" />
+            <div>
+              <div class="kx-brand-name">BAZAARO</div>
+              <div class="kx-address">Set your address (Bidupur – 844503) ▾</div>
+            </div>
+          </div>
         </div>
-        <div class="promo-emoji">🛒</div>
-      </a>
+        <a href="profile.html" class="profile-btn" title="Profile">👤</a>
+      </div>
+
+      <form class="kx-search" action="search.html" method="GET">
+        <span>🔍</span>
+        <input type="text" name="q" placeholder="Search for items" readonly onclick="window.location.href='search.html'" />
+        <span>🎤</span>
+      </form>
+
+      <div class="kx-cat-strip" id="kxCatStrip"></div>
+    </header>
+
+    <!-- Special Offer 3-Card Banner -->
+    <section class="special-offer-wrap">
+      <div class="special-offer-title">Special Offer</div>
+      <div class="offer-cards-3">
+        <a href="categories.html?cat=aata-rice-dal" class="offer-card">
+          <span class="offer-pill">Flat ₹30 OFF</span>
+          <div class="offer-emoji">🌾</div>
+          <div class="offer-name">Aashirvaad Chakki Atta 5kg</div>
+        </a>
+        <a href="categories.html?cat=oil-ghee" class="offer-card">
+          <span class="offer-pill">Flat ₹28 OFF</span>
+          <div class="offer-emoji">🛢️</div>
+          <div class="offer-name">Fortune Mustard Oil 1L</div>
+        </a>
+        <a href="categories.html?cat=dairy-bread-eggs" class="offer-card">
+          <span class="offer-pill">FREE Del.</span>
+          <div class="offer-emoji">🚚</div>
+          <div class="offer-name">Free Delivery above ₹449</div>
+        </a>
+      </div>
     </section>
 
-    <!-- Bestsellers 3-Column Grid -->
+    <!-- Category Section 1: Aata, Rice & Dal -->
     <section class="section">
       <div class="section-header">
-        <h2 class="section-title">Bestsellers in Bidupur</h2>
-        <a href="search.html" class="see-all-link">View All →</a>
+        <h2 class="section-title">Aata, Rice & Dal</h2>
       </div>
-      <div class="product-grid-3" id="bestsellersGrid"></div>
+      <div class="product-grid-3" id="gridAata"></div>
+      <a href="categories.html?cat=aata-rice-dal" class="see-all-pill-btn">See all products ›</a>
     </section>
 
-    <!-- Daily Essentials 3-Column Grid -->
+    <!-- Category Section 2: Oil, Ghee & Masala -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Oil, Ghee & Masala</h2>
+      </div>
+      <div class="product-grid-3" id="gridOilMasala"></div>
+      <a href="categories.html?cat=oil-ghee" class="see-all-pill-btn">See all products ›</a>
+    </section>
+
+    <!-- Category Section 3: Snacks, Drinks & Dairy -->
     <section class="section">
       <div class="section-header">
         <h2 class="section-title">Daily Essentials</h2>
-        <a href="categories.html" class="see-all-link">Explore →</a>
       </div>
-      <div class="product-grid-3" id="essentialsGrid"></div>
+      <div class="product-grid-3" id="gridEssentials"></div>
+      <a href="categories.html" class="see-all-pill-btn">See all products ›</a>
     </section>
+
+    <!-- Bottom Tagline -->
+    <div class="tagline-footer">
+      Buy Online<br />At Best Price ❤️
+    </div>
 
     <!-- Floating Cart Bar -->
     <div id="floatingCartMount"></div>
 
-    <!-- Fixed Bottom Nav -->
+    <!-- Fixed Bottom Navigation -->
     <div id="bottomNavMount"></div>
   </div>
 
-  <!-- Scripts (Order important: data -> store -> app) -->
+  <!-- Scripts -->
   <script src="assets/js/data.js"></script>
   <script src="assets/js/store.js"></script>
   <script src="assets/js/app.js"></script>
   <script>
+    // 1. Splash Screen Sequence (Video jaisa)
+    (function runSplash() {
+      const splash = document.getElementById("splashScreen");
+      const status = document.getElementById("splashStatus");
+      setTimeout(() => { status.textContent = "Getting your balance data"; }, 1100);
+      setTimeout(() => { splash.classList.add("hide"); }, 2300);
+    })();
+
+    // 2. Render Home Page
     (function initHome() {
       const ui = window.MyStoreUI;
       const categories = window.MYSTORE_CATEGORIES || [];
       const products = window.MYSTORE_PRODUCTS || [];
 
-      // Mount Header, Floating Cart & Bottom Nav
-      document.getElementById("headerMount").innerHTML = ui.renderHeader();
-      document.getElementById("floatingCartMount").innerHTML = ui.renderFloatingCartBar();
-      document.getElementById("bottomNavMount").innerHTML = ui.renderBottomNav("home");
+      if (ui) {
+        document.getElementById("floatingCartMount").innerHTML = ui.renderFloatingCartBar();
+        document.getElementById("bottomNavMount").innerHTML = ui.renderBottomNav("home");
 
-      // Render Category Slider
-      document.getElementById("categorySlider").innerHTML = categories
-        .map(
-          (cat) => `
-          <a href="categories.html?cat=${encodeURIComponent(cat.id)}" class="cat-chip">
-            <div class="cat-icon-box" style="background:${cat.color};">${cat.icon}</div>
-            <span>${ui.esc(cat.name)}</span>
+        // Top Category Quick Strip
+        const allTab = `
+          <a href="categories.html" class="kx-cat-tab active">
+            <div class="box">⊞</div>
+            <span>All</span>
           </a>
-        `
-        )
-        .join("");
+        `;
+        const catTabs = categories.map((cat) => `
+          <a href="categories.html?cat=${encodeURIComponent(cat.id)}" class="kx-cat-tab">
+            <div class="box" style="background:${cat.color};">${cat.icon}</div>
+            <span>${ui.esc(cat.name.split(" ")[0])}</span>
+          </a>
+        `).join("");
+        document.getElementById("kxCatStrip").innerHTML = allTab + catTabs;
 
-      // Render Bestsellers (Popular Products — 3-col grid)
-      const bestsellers = products.filter((p) => p.popular).slice(0, 9);
-      document.getElementById("bestsellersGrid").innerHTML = bestsellers
-        .map((p) => ui.renderProductCard(p))
-        .join("");
+        // 3-Column Product Grids
+        document.getElementById("gridAata").innerHTML = products
+          .filter((p) => p.catId === "aata-rice-dal")
+          .slice(0, 6)
+          .map((p) => ui.renderProductCard(p))
+          .join("");
 
-      // Render Daily Essentials (Remaining products — 3-col grid)
-      const essentials = products.filter((p) => !p.popular).slice(0, 9);
-      document.getElementById("essentialsGrid").innerHTML = essentials
-        .map((p) => ui.renderProductCard(p))
-        .join("");
+        document.getElementById("gridOilMasala").innerHTML = products
+          .filter((p) => p.catId === "oil-ghee" || p.catId === "masala-spices")
+          .slice(0, 6)
+          .map((p) => ui.renderProductCard(p))
+          .join("");
+
+        document.getElementById("gridEssentials").innerHTML = products
+          .filter((p) => ["snacks-biscuits", "cold-drinks", "dairy-bread-eggs"].includes(p.catId))
+          .slice(0, 6)
+          .map((p) => ui.renderProductCard(p))
+          .join("");
+      }
     })();
   </script>
-</body> 
-  <script src="assets/js/data.js"></script>
-<script src="assets/js/store.js"></script>
-<script src="assets/js/app.js"></script>
+</body>
 </html>
