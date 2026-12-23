@@ -13,16 +13,15 @@ window.MyStoreUI = (function () {
     freeDeliveryMin: 449
   };
 
-  // Safe HTML escaping
+ // Safe HTML escaping
   function esc(str) {
     return String(str)
-      .replace(/&/g, "&")
-      .replace(/</g, "<")
-      .replace(/>/g, ">")
-      .replace(/"/g, """)
-      .replace(/'/g, "'");
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
-
   // Render Top Header (Yellow-to-White)
   function renderHeader(options = {}) {
     const showSearch = options.showSearch !== false;
