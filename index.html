@@ -1,69 +1,102 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - Mystore Bidupur</title>
-    <meta name="theme-color" content="#0f766e">
-    <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="assets/css/theme.css">
-    <link rel="stylesheet" href="assets/css/pages.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ffd93d" />
+  <title>MyStore — 10–15 Min Grocery Delivery in Bidupur</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="assets/css/theme.css" />
 </head>
-<body data-nav="home">
-    <div id="app-header"></div>
-    <main class="container">
-        
-    <a href="search.html" class="search-box">
-        <span>🔍</span>
-        <span style="color:var(--text-muted);font-size:14px;">Search atta, rice, milk, sabzi...</span>
-    </a>
+<body>
+  <div class="app-shell">
+    <!-- Top Yellow-to-White Header + Search + Offer Strip -->
+    <div id="headerMount"></div>
 
-    <div class="hero-banner">
-        <div>
-            <h1>Fresh in 30–45 Mins</h1>
-            <p>Bidupur ka apna grocery store. Free delivery above ₹299!</p>
+    <!-- Category Horizontal Slider -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Shop by Category</h2>
+        <a href="categories.html" class="see-all-link">See All →</a>
+      </div>
+      <div class="category-slider" id="categorySlider"></div>
+    </section>
+
+    <!-- Special Offer Banner -->
+    <section class="section">
+      <a href="categories.html?cat=aata-rice-dal" class="promo-banner">
+        <div class="promo-text">
+          <h3>Special Offer 🎉</h3>
+          <p>Free Delivery on orders above ₹449<br />Fresh Kirana in 10–15 mins!</p>
         </div>
-        <div class="hero-emoji">🛍️</div>
-    </div>
+        <div class="promo-emoji">🛒</div>
+      </a>
+    </section>
 
-    <div class="section-header">
-        <h2>Shop by Category</h2>
-        <a href="categories.html">View All</a>
-    </div>
-    <div class="cat-grid" id="home-cats"></div>
+    <!-- Bestsellers 3-Column Grid -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Bestsellers in Bidupur</h2>
+        <a href="search.html" class="see-all-link">View All →</a>
+      </div>
+      <div class="product-grid-3" id="bestsellersGrid"></div>
+    </section>
 
-    <div class="section-header">
-        <h2>Popular in Bidupur</h2>
-        <a href="search.html">See More</a>
-    </div>
-    <div class="grid-2" id="home-products"></div>
-    
-    </main>
-    <div id="app-nav"></div>
+    <!-- Daily Essentials 3-Column Grid -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Daily Essentials</h2>
+        <a href="categories.html" class="see-all-link">Explore →</a>
+      </div>
+      <div class="product-grid-3" id="essentialsGrid"></div>
+    </section>
 
-    <script src="assets/js/data.js"></script>
-    <script src="assets/js/store.js"></script>
-    <script src="assets/js/app.js"></script>
-    <script>
-        MyStoreUI.renderHeader();
-        MyStoreUI.renderBottomNav("home");
-        MyStoreUI.registerSW();
-        
-    const catsEl = document.getElementById("home-cats");
-    catsEl.innerHTML = MYSTORE_DATA.categories.slice(0, 6).map(c => `
-        <a href="search.html?cat=${c.id}" class="cat-card">
-            <span class="cat-icon">${c.icon}</span>
-            <span>${c.name}</span>
-        </a>
-    `).join("");
+    <!-- Floating Cart Bar -->
+    <div id="floatingCartMount"></div>
 
-    function renderHomeProducts() {
-        const el = document.getElementById("home-products");
-        el.innerHTML = MYSTORE_DATA.products.slice(0, 8).map(p => MyStoreUI.renderProductCard(p)).join("");
-    }
-    renderHomeProducts();
-    window.onCartUpdated = renderHomeProducts;
-    
-    </script>
+    <!-- Fixed Bottom Nav -->
+    <div id="bottomNavMount"></div>
+  </div>
+
+  <!-- Scripts (Order important: data -> store -> app) -->
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (function initHome() {
+      const ui = window.MyStoreUI;
+      const categories = window.MYSTORE_CATEGORIES || [];
+      const products = window.MYSTORE_PRODUCTS || [];
+
+      // Mount Header, Floating Cart & Bottom Nav
+      document.getElementById("headerMount").innerHTML = ui.renderHeader();
+      document.getElementById("floatingCartMount").innerHTML = ui.renderFloatingCartBar();
+      document.getElementById("bottomNavMount").innerHTML = ui.renderBottomNav("home");
+
+      // Render Category Slider
+      document.getElementById("categorySlider").innerHTML = categories
+        .map(
+          (cat) => `
+          <a href="categories.html?cat=${encodeURIComponent(cat.id)}" class="cat-chip">
+            <div class="cat-icon-box" style="background:${cat.color};">${cat.icon}</div>
+            <span>${ui.esc(cat.name)}</span>
+          </a>
+        `
+        )
+        .join("");
+
+      // Render Bestsellers (Popular Products — 3-col grid)
+      const bestsellers = products.filter((p) => p.popular).slice(0, 9);
+      document.getElementById("bestsellersGrid").innerHTML = bestsellers
+        .map((p) => ui.renderProductCard(p))
+        .join("");
+
+      // Render Daily Essentials (Remaining products — 3-col grid)
+      const essentials = products.filter((p) => !p.popular).slice(0, 9);
+      document.getElementById("essentialsGrid").innerHTML = essentials
+        .map((p) => ui.renderProductCard(p))
+        .join("");
+    })();
+  </script>
 </body>
 </html>
