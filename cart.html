@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart & Checkout - Mystore Bidupur</title>
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-nav="cart">
+    <div id="app-header"></div>
+    <main class="container">
+        
+    <h1 style="font-size:20px;margin-bottom:12px;">Your Cart</h1>
+    <div id="cart-content"></div>
+    
+    </main>
+    <div id="app-nav"></div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        MyStoreUI.renderHeader();
+        MyStoreUI.renderBottomNav("cart");
+        MyStoreUI.registerSW();
+        
+    function renderCart() {
+        const items = MyStoreState.getCartItems();
+        const totals = MyStoreState.getTotals();
+        const el = document.getElementById("cart-content");
+
+        if (items.length === 0) {
+            el.innerHTML = `
+                <div class="card empty-state">
+                    <div class="empty-icon">🛒</div>
+                    <p style="margin-bottom:14px;">Your cart is empty.</p>
+                    <a href="index.html" class="btn btn-primary">Start Shopping</a>
+                </div>
+            `;
+            return;
+        }
+
+        el.innerHTML = `
+            <div class="card" style="margin-bottom:14px;">
+                ${items.map(it => `
+                    <div class="cart-item">
+                        <div class="cart-item-icon">${it.icon}</div>
+                        <div style="flex:1;">
+                            <div style="font-size:14px;font-weight:600;">${it.name}</div>
+                            <div style="font-size:12px;color:var(--text-muted);">${it.unit} • ₹${it.price}</div>
+                        </div>
+                        <div class="qty-control">
+                            <button onclick="MyStoreUI.dec(${it.id})">−</button>
+                            <span>${it.qty}</span>
+                            <button onclick="MyStoreUI.inc(${it.id})">+</button>
+                        </div>
+                    </div>
+                `).join("")}
+            </div>
+
+            <div class="card" style="margin-bottom:14px;">
+                <h2 style="font-size:15px;margin-bottom:8px;">Bill Summary</h2>
+                <div class="summary-row"><span>Subtotal</span><span>₹${totals.subtotal}</span></div>
+                <div class="summary-row"><span>Delivery Fee</span><span>${totals.deliveryFee === 0 ? "FREE" : "₹" + totals.deliveryFee}</span></div>
+                <div class="summary-row total"><span>Total Payable</span><span>₹${totals.total}</span></div>
+            </div>
+
+            <form class="card" id="checkout-form">
+                <h2 style="font-size:15px;margin-bottom:12px;">Delivery Details</h2>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input class="form-control" name="name" required placeholder="Enter your name">
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input class="form-control" name="phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+                </div>
+                <div class="form-group">
+                    <label>Full Address (Bidupur)</label>
+                    <textarea class="form-control" name="address" required rows="2" placeholder="Ward / Tola / Landmark"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Payment Mode</label>
+                    <select class="form-control" name="paymentMode">
+                        <option value="COD">Cash on Delivery (COD)</option>
+                        <option value="UPI">UPI (PhonePe / GPay / Paytm)</option>
+                        <option value="CREDIT">Credit / Pay Later (Khata)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Place Order (₹${totals.total})</button>
+            </form>
+        `;
+
+        document.getElementById("checkout-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const fd = new FormData(e.target);
+            const order = MyStoreState.placeOrder({
+                name: fd.get("name"),
+                phone: fd.get("phone"),
+                address: fd.get("address"),
+                paymentMode: fd.get("paymentMode")
+            });
+            if (order) {
+                MyStoreUI.toast("Order #" + order.id + " placed!");
+                setTimeout(() => { location.href = "orders.html"; }, 600);
+            }
+        });
+    }
+
+    renderCart();
+    window.onCartUpdated = renderCart;
+    
+    </script>
+</body>
+</html>

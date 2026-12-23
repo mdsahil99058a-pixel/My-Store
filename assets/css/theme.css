@@ -1,0 +1,521 @@
+/* =========================================================
+   MyStore — Master Design System (Kirana Xpress Reference)
+   Change colors only inside :root to re-brand the entire app
+   ========================================================= */
+
+:root {
+  /* Brand & Header Colors */
+  --header-yellow-start: #ffd93d;
+  --header-yellow-mid: #ffe885;
+  --header-yellow-end: #ffffff;
+  --brand-primary: #0c831f;          /* Green ADD button & active accents */
+  --brand-primary-dark: #096918;
+  --brand-primary-light: #e8f5e9;
+  --offer-badge-bg: #ff3b30;
+  --offer-card-bg: #fff8e1;
+
+  /* Neutrals */
+  --bg-page: #f5f6f8;
+  --bg-card: #ffffff;
+  --text-main: #1c1c1c;
+  --text-muted: #666666;
+  --text-light: #999999;
+  --border-color: #e6e8ec;
+  --border-light: #f0f0f0;
+
+  /* Layout & Spacing */
+  --app-max-width: 480px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --bottom-nav-height: 64px;
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.08);
+  --shadow-nav: 0 -2px 10px rgba(0, 0, 0, 0.06);
+}
+
+/* Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+  background-color: #e9ecef;
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+/* Mobile-First App Shell */
+.app-shell {
+  width: 100%;
+  max-width: var(--app-max-width);
+  min-height: 100vh;
+  margin: 0 auto;
+  background-color: var(--bg-page);
+  position: relative;
+  padding-bottom: calc(var(--bottom-nav-height) + 74px);
+  box-shadow: 0 0 24px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================================
+   Yellow-to-White Top Header
+   ========================================================= */
+.top-header {
+  background: linear-gradient(180deg, var(--header-yellow-start) 0%, var(--header-yellow-mid) 58%, var(--header-yellow-end) 100%);
+  padding: 12px 14px 14px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.delivery-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.delivery-eta {
+  font-size: 17px;
+  font-weight: 800;
+  color: #111111;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand-pill {
+  font-size: 10px;
+  font-weight: 700;
+  background: #111111;
+  color: #ffffff;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.3px;
+}
+
+.delivery-location {
+  font-size: 12px;
+  color: #333333;
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+.header-timing {
+  text-align: right;
+}
+
+.timing-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--brand-primary-dark);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(12, 131, 31, 0.2);
+}
+
+.profile-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Search Bar */
+.search-bar-wrap {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: var(--radius-md);
+  padding: 0 12px;
+  height: 44px;
+  box-shadow: var(--shadow-sm);
+  gap: 8px;
+}
+
+.search-bar-wrap input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 13.5px;
+  color: var(--text-main);
+  background: transparent;
+}
+
+.search-icon {
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+/* Free Delivery Strip */
+.offer-strip {
+  background: var(--brand-primary-light);
+  color: var(--brand-primary-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-align: center;
+  padding: 7px 12px;
+  border-bottom: 1px solid #d4ebd6;
+}
+
+/* =========================================================
+   Sections & Headings
+   ========================================================= */
+.section {
+  padding: 14px 12px 6px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.see-all-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
+
+/* =========================================================
+   Category Horizontal Slider
+   ========================================================= */
+.category-slider {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.category-slider::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-chip {
+  min-width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.cat-icon-box {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.cat-chip span {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+/* =========================================================
+   Special Offer Banner
+   ========================================================= */
+.promo-banner {
+  background: linear-gradient(135deg, #fff5cc 0%, #ffe082 100%);
+  border: 1px solid #f4d06f;
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.promo-text h3 {
+  font-size: 15px;
+  font-weight: 800;
+  color: #3e2723;
+  margin-bottom: 3px;
+}
+
+.promo-text p {
+  font-size: 12px;
+  color: #5d4037;
+  font-weight: 500;
+}
+
+.promo-emoji {
+  font-size: 38px;
+}
+
+/* =========================================================
+   3-Column Compact Product Grid (Kirana Xpress Style)
+   ========================================================= */
+.product-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.product-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: var(--shadow-sm);
+}
+
+.discount-badge {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.product-img-wrap {
+  width: 100%;
+  aspect-ratio: 1 / 0.92;
+  background: #fafafa;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  overflow: hidden;
+  font-size: 38px;
+}
+
+.product-unit {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.product-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.25;
+  height: 29px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  margin-bottom: 6px;
+}
+
+.product-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.price-now {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.price-mrp {
+  font-size: 10px;
+  color: var(--text-light);
+  text-decoration: line-through;
+}
+
+/* Green ADD Button & Quantity Pill (- 1 +) */
+.btn-add {
+  width: 100%;
+  height: 29px;
+  border: 1px solid var(--brand-primary);
+  background: #ffffff;
+  color: var(--brand-primary);
+  font-size: 11.5px;
+  font-weight: 800;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  letter-spacing: 0.3px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-add:active {
+  background: var(--brand-primary-light);
+}
+
+.qty-pill {
+  width: 100%;
+  height: 29px;
+  background: var(--brand-primary);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  font-weight: 800;
+  font-size: 12px;
+}
+
+.qty-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  width: 22px;
+  height: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+   Floating Cart Bar (Above Bottom Nav)
+   ========================================================= */
+.floating-cart-bar {
+  position: fixed;
+  bottom: calc(var(--bottom-nav-height) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 24px);
+  max-width: calc(var(--app-max-width) - 24px);
+  background: var(--brand-primary);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+  z-index: 60;
+}
+
+.floating-cart-bar.hidden {
+  display: none;
+}
+
+.fcb-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.fcb-count {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.92;
+}
+
+.fcb-total {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.fcb-cta {
+  font-size: 13px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* =========================================================
+   Fixed Bottom Navigation (Home, Categories, Credit, More)
+   ========================================================= */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: var(--app-max-width);
+  height: var(--bottom-nav-height);
+  background: #ffffff;
+  border-top: 1px solid var(--border-color);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  z-index: 70;
+  box-shadow: var(--shadow-nav);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--text-muted)
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.nav-item .nav-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.nav-item.active {
+  color: var(--brand-primary);
+  font-weight: 800;
+}
+
+/* Utility */
+.hidden {
+  display: none !important;
+}

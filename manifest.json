@@ -1,0 +1,10 @@
+{
+  "name": "Mystore Bidupur",
+  "short_name": "Mystore",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "description": "Bidupur local grocery & daily essentials delivery app.",
+  "icons": []
+}

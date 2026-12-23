@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit / Pay Later - Mystore Bidupur</title>
+    <meta name="theme-color" content="#0f766e">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="assets/css/theme.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-nav="profile">
+    <div id="app-header"></div>
+    <main class="container">
+        
+    <h1 style="font-size:20px;margin-bottom:12px;">Credit / Pay Later Ledger</h1>
+    <div class="credit-summary">
+        <div class="card">
+            <div style="font-size:12px;color:var(--text-muted);">Due Balance</div>
+            <div style="font-size:22px;font-weight:800;color:var(--danger);" id="credit-bal">₹0</div>
+        </div>
+        <div class="card">
+            <div style="font-size:12px;color:var(--text-muted);">Credit Limit</div>
+            <div style="font-size:22px;font-weight:800;color:var(--primary);">₹5,000</div>
+        </div>
+    </div>
+    <div class="card">
+        <h2 style="font-size:15px;margin-bottom:10px;">Recent Transactions</h2>
+        <div id="credit-list"></div>
+    </div>
+    
+    </main>
+    <div id="app-nav"></div>
+
+    <script src="assets/js/data.js"></script>
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        MyStoreUI.renderHeader();
+        MyStoreUI.renderBottomNav("profile");
+        MyStoreUI.registerSW();
+        
+    const bal = MyStoreState.getCreditBalance();
+    document.getElementById("credit-bal").textContent = "₹" + bal;
+    const ledger = MyStoreState.getCreditLedger();
+    document.getElementById("credit-list").innerHTML = ledger.map(row => `
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;">
+            <div>
+                <div style="font-weight:600;">${row.desc}</div>
+                <div style="font-size:11px;color:var(--text-muted);">${row.date}</div>
+            </div>
+            <div style="font-weight:700;color:${row.type === "debit" ? "var(--danger)" : "var(--success)"};">
+                ${row.type === "debit" ? "+" : "−"}₹${row.amount}
+            </div>
+        </div>
+    `).join("");
+    
+    </script>
+</body>
+</html>
